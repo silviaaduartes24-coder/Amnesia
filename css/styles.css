@@ -1,0 +1,256 @@
+/* Amnesia — versión de escritorio */
+
+@font-face {
+  font-family: "Manrope";
+  src: url("../assets/fonts/Manrope-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Coral Pixels";
+  src: url("../assets/fonts/CoralPixels-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --blanco: #f2f2f2;
+  --negro: #000000;
+  --gris: #515151;
+  --beige: #eae4d5;
+  --beige-gris: #b6b09f;
+
+  /* Proporciones tomadas del paper prototype (pantalla de 1080 de ancho) */
+  --alto-cabecera: 5.28vw;
+  --alto-franja: max(30px, 2.8vw);
+  --margen: 1.67vw;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+[hidden] { display: none !important; }
+
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  display: grid;
+  grid-template-rows: var(--alto-cabecera) minmax(0, 1fr) var(--alto-franja);
+  background: var(--blanco);
+  color: var(--negro);
+  font-family: "Manrope", sans-serif;
+  font-weight: 300;
+}
+
+body:not([data-screen="home"]) { background: var(--negro); }
+
+/* Cabecera */
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--margen);
+  background: var(--blanco);
+  border-bottom: 1px solid var(--gris);
+  z-index: 3;
+}
+
+.identificador, .identificador img { display: block; }
+.identificador img { width: 13.6vw; height: auto; }
+
+.registro {
+  position: relative;
+  display: block;
+  min-width: 6.6vw;
+  padding: 0.4vw 0.8vw;
+  background: var(--negro);
+  color: var(--blanco);
+  font-size: max(13px, 1.05vw);
+  text-align: center;
+  text-decoration: none;
+}
+
+.registro:hover { background: var(--gris); }
+
+/* El registro activo se distingue por el cuadrado de la esquina */
+
+.registro[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: -0.28vw;
+  left: -0.28vw;
+  width: 0.56vw;
+  height: 0.56vw;
+  background: var(--negro);
+}
+
+a:focus-visible, button:focus-visible { outline: 2px solid var(--beige-gris); outline-offset: 3px; }
+
+/* Contenido */
+main { position: relative; min-height: 0; overflow: hidden; }
+
+#particulas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pantalla { position: absolute; inset: 0; }
+
+/* Home */
+.statement {
+  position: absolute;
+  top: 50%;
+  left: 5.65vw;
+  transform: translateY(-50%);
+  width: 39.6vw;
+  padding: 1.6vw;
+  background: var(--negro);
+  color: var(--blanco);
+  font-size: min(1.4vw, 2.35vh);
+  line-height: 1.3;
+}
+
+.statement p + p { margin-top: 1em; }
+
+/* Ficha técnica */
+.bloque-ficha {
+  position: absolute;
+  top: 48%;
+  left: 5.65vw;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: flex-end;
+}
+
+.numero {
+  position: relative;
+  width: 16.7vw;
+  height: 11.4vw;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* El lienzo es más grande que el botón para que las partículas puedan salir */
+#numero-canvas {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  /* Palpitación leve: invita a hacer clic */
+  animation: palpitar 1.8s ease-in-out infinite;
+}
+
+/* Se detiene mientras el número está disperso */
+.numero:hover #numero-canvas,
+.numero:focus-visible #numero-canvas { animation: none; }
+
+@keyframes palpitar {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+.ficha {
+  position: relative;
+  min-width: 30.4vw;
+  margin-bottom: 1.2vw;
+  padding: 0.8vw 1.4vw;
+  background: var(--blanco);
+  color: var(--negro);
+  font-size: max(13px, 1.05vw);
+  line-height: 1.4;
+}
+
+.ficha dt, .ficha dd { display: inline; }
+.ficha dt { font-weight: 500; }
+
+/* Visual */
+.pantalla-visual { background: var(--negro); }
+
+#video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reproductor {
+  position: absolute;
+  left: var(--margen);
+  bottom: 1.4vw;
+  display: flex;
+  align-items: center;
+  gap: 0.8vw;
+  width: max(280px, 22vw);
+  height: max(36px, 2.6vw);
+  padding: 0 0.8vw;
+  background: var(--blanco);
+  color: var(--negro);
+}
+
+#play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.8em;
+  height: 1.8em;
+  border: 0;
+  background: none;
+  color: var(--negro);
+  cursor: pointer;
+}
+
+#play svg { width: 0.75em; height: 0.75em; fill: currentColor; }
+#play .icono-pausa { display: none; }
+#play.sonando .icono-play { display: none; }
+#play.sonando .icono-pausa { display: inline; }
+
+#onda { flex: 1; min-width: 0; height: 65%; }
+
+#tiempo {
+  flex: none;
+  font-size: max(13px, 0.95vw);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Franja inferior */
+.franja {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--blanco);
+  color: var(--negro);
+  font-size: max(13px, 0.95vw);
+  white-space: nowrap;
+  z-index: 3;
+}
+
+body:not([data-screen="home"]) .franja {
+  background: var(--negro);
+  color: var(--blanco);
+}
+
+.cinta {
+  display: flex;
+  width: max-content;
+  animation: desplazar 30s linear infinite;
+}
+
+.cinta span { padding-right: 6vw; }
+
+/* La cinta contiene dos mitades iguales: al recorrer una, vuelve a empezar */
+@keyframes desplazar {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

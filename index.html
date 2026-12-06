@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amnesia</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-screen="home">
+
+  <header class="cabecera">
+    <a class="identificador" href="#home" data-go="home">
+      <img src="assets/img/identificador_amnesia.png" alt="Amnesia" width="654" height="134">
+    </a>
+    <nav aria-label="Registros">
+      <a class="registro" href="#01" data-go="ficha">01</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Partículas del cursor (Home y ficha técnica) -->
+    <canvas id="particulas" aria-hidden="true"></canvas>
+
+    <!-- Home -->
+    <section class="pantalla pantalla-home" id="pantalla-home" aria-label="Inicio">
+      <!-- Texto tomado de docs/statement.txt -->
+      <div class="statement">
+        <p>El sonido, como huella de los espacios y los momentos que habitamos, ofrece una posibilidad de aproximarnos a esos recuerdos desde otra dimensión. ¿Cómo representamos aquello que permanece en nuestra memoria, pero que no siempre podemos nombrar o reconstruir?</p>
+        <p>En <em>Los trabajos de la memoria</em> (2002), Elizabeth Jelin retoma el concepto de «cultura de la memoria» para abordar la importancia de preservar las huellas del pasado como una forma de construir relatos sobre aquello que somos y hemos vivido. Sin embargo, recordar no significa recuperar el pasado de manera íntegra: la memoria es fragmentaria, cambiante y está atravesada por olvidos, sensaciones y reconstrucciones.</p>
+        <p><em>Amnesia</em> explora nuevas formas de visualizar la memoria a través del sonido, transformando registros sonoros en representaciones visuales que evocan la naturaleza parcial e inestable del recuerdo.</p>
+      </div>
+    </section>
+
+    <!-- Ficha técnica del registro 01 -->
+    <section class="pantalla pantalla-ficha" id="pantalla-ficha" aria-label="Ficha técnica del registro 01" hidden>
+      <div class="bloque-ficha">
+        <button type="button" class="numero" id="numero" data-go="visual" aria-label="Reproducir el registro 01">
+          <canvas id="numero-canvas" aria-hidden="true"></canvas>        </button>
+        <!-- Texto tomado de docs/ficha-tecnica-01.txt -->
+        <dl class="ficha">
+          <div><dt>Título:</dt> <dd>3am</dd></div>
+          <div><dt>Lugar:</dt> <dd>Tunja, Boyacá (5.564672, -73.334869)</dd></div>
+          <div><dt>Fecha:</dt> <dd>19 de octubre de 2025</dd></div>
+          <div><dt>Duración:</dt> <dd>00:48</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Visual del registro 01 -->
+    <section class="pantalla pantalla-visual" id="pantalla-visual" aria-label="Visual del registro 01" hidden>
+      <video id="video" src="assets/video/amnesia_registros_particulas_web.mp4" preload="auto" playsinline></video>
+      <div class="reproductor">
+        <button type="button" id="play" aria-label="Reproducir">
+          <svg viewBox="0 0 10 10" aria-hidden="true">
+            <path class="icono-play" d="M1 0 L10 5 L1 10 Z"/>
+            <path class="icono-pausa" d="M1 0 H4 V10 H1 Z M6 0 H9 V10 H6 Z"/>
+          </svg>
+        </button>
+        <canvas id="onda" aria-hidden="true"></canvas>
+        <span id="tiempo">00:48</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="franja">
+    <p class="solo-lectores">Silvia Alejandra Duarte - Diseñadora Industrial - Especializada en Diseño y Creación con Inteligencia Artificial</p>
+    <div class="cinta" id="cinta" aria-hidden="true">
+      <span>Silvia Alejandra Duarte - Diseñadora Industrial - Especializada en Diseño y Creación con Inteligencia Artificial</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
